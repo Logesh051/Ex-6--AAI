@@ -1,6 +1,6 @@
 <H3>ENTER YOUR NAME- Logesh.N.A</H3>
 <H3>ENTER YOUR REGISTER NO-212223240078</H3>
-<H3>EX. NO.6</H3>
+<H3>EX. NO.8</H3>
 <H3>DATE: 27/08/2026</H3>
 <H1 ALIGN =CENTER>Implementation of Semantic Analysis</H1>
 <H3>Aim: to perform Parts of speech identification and Synonym using Natural Language Processing (NLP) techniques. </H3> 
