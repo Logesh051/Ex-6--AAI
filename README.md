@@ -21,35 +21,30 @@ Step 5:Iterate through each word in the tokenized text.<br>
 
 ```
 import nltk
+import re
 from nltk.corpus import wordnet
 
-# Downloads
 nltk.download('wordnet')
-nltk.download('averaged_perceptron_tagger')
 nltk.download('averaged_perceptron_tagger_eng')
+nltk.download('averaged_perceptron_tagger')
 
 sentence = input("Enter a sentence: ")
+words = re.findall(r"\b[\w']+\b", sentence)
 
-# Simple tokenization
-words = sentence.split()
+for word, tag in nltk.pos_tag(words):
+    print("\nWord:", word, "| POS:", tag)
 
-# POS tagging
-pos_tags = nltk.pos_tag(words)
+    pos = {'J': 'a', 'V': 'v', 'N': 'n', 'R': 'r'}.get(tag[0])
+    if not pos:
+        continue
 
-synonyms = []
-antonyms = []
+    synsets = wordnet.synsets(word, pos=pos)
+    synonyms = {l.name() for s in synsets for l in s.lemmas()}
+    antonyms = {a.name() for s in synsets for l in s.lemmas()
+                for a in l.antonyms()}
 
-for word in words:
-    for syn in wordnet.synsets(word):
-        for lemma in syn.lemmas():
-            synonyms.append(lemma.name())
-
-            if lemma.antonyms():
-                antonyms.append(lemma.antonyms()[0].name())
-
-print("POS Tags:", pos_tags)
-print("Synonyms:", set(synonyms))
-print("Antonyms:", set(antonyms))
+    print("Synonyms:", synonyms)
+    print("Antonyms:", antonyms)
 ```
 <H3>Output</H3>
 
